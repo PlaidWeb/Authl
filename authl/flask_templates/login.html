@@ -8,7 +8,7 @@
         {%- for url,example in handler.url_schemes[:1] -%}
             <a class="$handler" href="?fill={{url.replace('%',example)|urlencode}}"
                 rel="nofollow"
-                data-url="{{url}}"
+                data-url="AUTHL:{{url|replace('/',':#:')}}"
                 data-example="{{example}}"
                 title="{{title}}">
         {%- endfor -%}
@@ -107,7 +107,8 @@ window.addEventListener('DOMContentLoaded', () => {
     document.getElementById('me').addEventListener('input', testUri);
     [].forEach.call(document.getElementsByClassName("$handler"),
         link => link.addEventListener('click', e => {
-            setUrl(link.getAttribute('data-url'), link.getAttribute('data-example'));
+            setUrl(link.getAttribute('data-url').substring(6).replaceAll(':#:', '/'),
+                   link.getAttribute('data-example'));
             e.preventDefault();
         }));
 });
