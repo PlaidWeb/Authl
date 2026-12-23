@@ -165,7 +165,7 @@ object, e.g. `app.permanent_session_lifetime = datetime.timedelta(hours=20)`).
 Sessions will also implicitly expire whenever the application server is
 restarted, as `app.secret_key` is generated randomly at every startup.
 
-### Accessing the default stylesheet
+### Accessing the default login assets
 
 If you would like to access `authl.flask`'s default stylesheet, you can do it by
 passing the argument `asset='css'` to the login endpoint. For example, if you
@@ -182,3 +182,17 @@ from Python, or e.g.
 ```
 
 from a Jinja template.
+
+Similarly, accessing the login form Javascript code can use an argument of `asset='js'`, e.g.:
+
+```python
+flask.url_for('authl.login', asset='js')
+```
+
+or, from a Jinja template,
+
+```html
+<script id="authl-login-script"
+    src="{{url_for('authl.login', asset='js')}}"
+    data-test-url="{{url_for('authl.test')}}"></script>
+```
