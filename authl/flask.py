@@ -415,9 +415,11 @@ class AuthlFlask:
             if result:
                 return result
 
-        return flask.render_template_string(load_template('login.html'),
-                                            stylesheet=self.stylesheet,
-                                            **render_args)
+        return flask.render_template_string(
+            load_template('login.html'),
+            stylesheet=self.stylesheet,
+            script=flask.url_for(self.login_name, asset='js'),
+            **render_args)
 
     def _login_endpoint(self, redir: str = ''):
         from flask import request
@@ -426,6 +428,8 @@ class AuthlFlask:
             asset = request.args['asset']
             if asset == 'css':
                 return load_template('authl.css'), {'Content-Type': 'text/css'}
+            if asset == 'js':
+                return load_template('authl.js'), {'Content-Type': 'text/javascript'}
             raise http_error.NotFound("Unknown asset " + asset)
 
         dest = _redir_path_to_dest(redir)

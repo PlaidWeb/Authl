@@ -132,9 +132,14 @@ def test_login_rendering():
     with app.test_client() as client:
         soup = BeautifulSoup(client.get(login_url).data, 'html.parser')
         assert soup.find('link', rel='stylesheet', href='/what.css')
+        assert soup.find('script', id='authl-login-script', src=login_url + '?asset=js')
 
     with app.test_client() as client:
         assert client.get(login_url + '?asset=css').headers['Content-Type'] == 'text/css'
+        js_resp = client.get(login_url + '?asset=js')
+        assert js_resp.status_code == 200
+        assert js_resp.headers['Content-Type'] == 'text/javascript'
+        assert b'function testUri()' in js_resp.data
         assert client.get(login_url + '?asset=nonsense').status_code == 404
 
 
