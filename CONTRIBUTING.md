@@ -78,9 +78,10 @@ Rationale:
 * Maintainers do not want to spend time verifying code that looks nearly
   correct, but the original contributor does not at all understand.
 * Contributions by humans can be accountable to those same humans.
-* The training and operation of LLMs severely impacts the operation of the
-  website and occur without consent or consideration for the performance and
-  availability of their source websites.
+* The training and operation of LLMs severely impacts the operation of every
+  web-based resource and occurs without consent or consideration for the
+  performance, stability, and availability of those resources or the time and
+  effort made by the (often unpaid) volunteers who operate them.
 
 By submitting a pull request to this repository, you acknowledge that anything contained within complies to this rule, and that you are the author.
 
